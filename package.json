@@ -1,0 +1,30 @@
+{
+  "name": "airaware",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GenAI-powered urban air quality assistant for families and communities",
+  "type": "module",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client",
+    "start": "npm run start --workspace=server",
+    "lint": "eslint . --ext .js,.jsx --ignore-pattern node_modules --ignore-pattern dist",
+    "lint:fix": "eslint . --ext .js,.jsx --ignore-pattern node_modules --ignore-pattern dist --fix",
+    "format": "prettier --write \"**/*.{js,jsx,json,css,md}\" --ignore-path .gitignore",
+    "test": "npm run test --workspace=server && npm run test --workspace=client",
+    "test:coverage": "npm run test:coverage --workspace=server && npm run test:coverage --workspace=client",
+    "test:server": "npm run test --workspace=server",
+    "test:client": "npm run test --workspace=client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.37.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.4.0"
+  }
+}

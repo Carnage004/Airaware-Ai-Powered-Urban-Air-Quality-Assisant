@@ -22,40 +22,44 @@ The app combines live air quality data from [Open-Meteo](https://open-meteo.com/
 
 ```mermaid
 flowchart TD
-    subgraph Client["Client — React + Vite"]
-        A["LocationSearch<br/>(geocoding + geolocation)"]
-        B["AQI Dashboard<br/>(real-time + forecast)"]
-        C["Profile Form<br/>(lifestyle questionnaire)"]
-        D["Plan View<br/>(structured recommendations)"]
-        E["Impact Summary<br/>(before/after comparison)"]
-        F["Chat Panel<br/>(follow-up questions)"]
-        A --> B --> C --> D --> E
+    subgraph Client["Client: React + Vite"]
+        A["Location Search: geocoding and GPS"]
+        B["AQI Dashboard: current data and forecast"]
+        C["Profile Form: household and lifestyle"]
+        D["Plan View: personalized recommendations"]
+        E["Impact Summary: estimated comparisons"]
+        F["Chat Panel: follow-up guidance"]
+        A --> B
+        B --> C
+        C --> D
+        D --> E
         D -.-> F
     end
 
-    subgraph Server["Server — Express"]
-        G["/api/geocode"]
-        H["/api/aqi"]
-        I["/api/plan"]
-        J["/api/chat"]
-        K["LLM Client<br/>(Gemini SDK)"]
-        L["Fallback Engine<br/>(rule-based)"]
-        M["Impact Calculator<br/>(deterministic formulas)"]
-        N["AQI Service"]
-        O["Geocoding Service"]
+    subgraph Server["Server: Express"]
+        G["Geocode API"]
+        H["AQI API"]
+        I["Plan API"]
+        J["Chat API"]
+        K["Gemini client"]
+        M["Impact calculator"]
+        N["AQI service"]
+        O["Geocoding service"]
         G --> O
         H --> N
-        I --> K & L & M & N
+        I --> K
+        I --> M
+        I --> N
         J --> K
     end
 
-    subgraph External["External APIs"]
-        P["Open-Meteo<br/>Air Quality"]
-        Q["Open-Meteo<br/>Geocoding"]
-        R["Google Gemini<br/>(Flash model)"]
+    subgraph External["External services"]
+        P["Open-Meteo Air Quality"]
+        Q["Open-Meteo Geocoding"]
+        R["Google Gemini"]
     end
 
-    Client -- REST API --> Server
+    Client -->|"REST API"| Server
     N --> P
     O --> Q
     K --> R
