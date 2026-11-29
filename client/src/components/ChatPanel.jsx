@@ -112,11 +112,13 @@ export function ChatPanel({ location, profile, aqiData }) {
             <div ref={messagesEndRef} />
           </div>
 
-          <form onSubmit={handleSend} className="chat-input-bar">
+          <form onSubmit={handleSend} className="chat-input-bar" autoComplete="off">
             <label htmlFor="chat-input" className="sr-only">Type your question</label>
             <input
               id="chat-input"
+              name="airaware-question"
               type="text"
+              autoComplete="off"
               placeholder={location ? "Ask a question..." : "Select location first..."}
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
