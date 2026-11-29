@@ -3,7 +3,6 @@ import {
   calculateOutdoorExposure,
   calculateIndoorExposure,
   calculateTransportCO2,
-  calculateCookingCO2,
   calculateImpact,
 } from '../../src/services/impactCalculator.js';
 

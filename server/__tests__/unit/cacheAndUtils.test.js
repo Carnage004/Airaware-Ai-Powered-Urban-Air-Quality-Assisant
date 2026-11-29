@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { aqiCache, geocodeCache, planCache, getCacheKey } from '../../src/utils/cache.js';
+import { aqiCache, getCacheKey } from '../../src/utils/cache.js';
 import { AppError } from '../../src/utils/AppError.js';
 
 describe('cache and AppError utilities', () => {

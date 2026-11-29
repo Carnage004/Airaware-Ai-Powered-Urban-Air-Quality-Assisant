@@ -1,5 +1,3 @@
-import React from 'react';
-
 export function Disclaimer({ aqi }) {
   const isHazardous = aqi && aqi >= 201;
 

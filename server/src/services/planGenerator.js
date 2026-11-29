@@ -42,7 +42,7 @@ export async function generatePersonalizedPlan(profile) {
   }
 
   // Calculate deterministic impact based on transparent formulas
-  const impact = calculateImpact(profile, aqiData, plan);
+  const impact = calculateImpact(profile, aqiData);
 
   const result = {
     plan,

@@ -1,4 +1,3 @@
-import React from 'react';
 import { getAQIBand } from '../constants/aqiBands.js';
 
 export function AQIDashboard({ aqiData, loading, cityName }) {

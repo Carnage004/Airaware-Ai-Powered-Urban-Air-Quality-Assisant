@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { sendChatMessage } from '../services/api.js';
 
-export function ChatPanel({ location, profile, aqiData }) {
+export function ChatPanel({ location, profile }) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {

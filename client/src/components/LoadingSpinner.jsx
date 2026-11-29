@@ -1,5 +1,3 @@
-import React from 'react';
-
 export function LoadingSpinner({ label = 'Loading air quality data...' }) {
   return (
     <div className="spinner-container" role="status" aria-live="polite">

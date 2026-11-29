@@ -11,6 +11,8 @@ export class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
+    // Keep rendering failures visible during development for easier diagnosis.
+    // eslint-disable-next-line no-console -- This is the error boundary's diagnostic hook.
     console.error('ErrorBoundary caught an error:', error, errorInfo);
   }
 

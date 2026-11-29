@@ -1,5 +1,3 @@
-import React from 'react';
-
 /**
  * Accessible Skip to Content link.
  */

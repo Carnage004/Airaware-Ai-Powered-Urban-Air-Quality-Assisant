@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import SkipLink from './components/SkipLink.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -163,7 +163,6 @@ export function App() {
             <ChatPanel
               location={location}
               profile={activeProfile}
-              aqiData={aqiData}
             />
           </Suspense>
         </ErrorBoundary>

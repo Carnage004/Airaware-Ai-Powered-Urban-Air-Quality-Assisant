@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-export function PlanView({ planData, source, loading, onRetry }) {
+export function PlanView({ planData, source, loading }) {
   const [activeTab, setActiveTab] = useState('routine');
 
   if (loading) {

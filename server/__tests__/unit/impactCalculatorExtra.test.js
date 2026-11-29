@@ -1,7 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import {
-  calculateOutdoorExposure,
-  calculateIndoorExposure,
   calculateTransportCO2,
   calculateCookingCO2,
   calculateImpact,

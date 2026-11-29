@@ -43,9 +43,8 @@ if (env.NODE_ENV === 'production') {
 // Global error handler
 app.use(errorHandler);
 
-let server;
 if (env.NODE_ENV !== 'test') {
-  server = app.listen(env.PORT, () => {
+  app.listen(env.PORT, () => {
     logger.info(`AirAware server running in ${env.NODE_ENV} mode on port ${env.PORT}`);
   });
 }

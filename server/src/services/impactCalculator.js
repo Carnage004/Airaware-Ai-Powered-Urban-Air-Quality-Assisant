@@ -84,10 +84,9 @@ export function calculateCookingCO2(fuel) {
  * Calculate full before/after impact estimates.
  * @param {object} profile - User profile
  * @param {object} aqiData - Current AQI data with pm25 field
- * @param {object} [recommendations] - Generated recommendations (unused for now, reserved for future refinement)
  * @returns {{ dailyExposure: { before: number, after: number, unit: string, reduction: string }, dailyCO2: { before: number, after: number, unit: string, reduction: string }, methodology: string }}
  */
-export function calculateImpact(profile, aqiData, recommendations) {
+export function calculateImpact(profile, aqiData) {
   const pm25 = aqiData?.current?.pm25 ?? 0;
   const aqi = aqiData?.current?.aqi ?? 0;
 

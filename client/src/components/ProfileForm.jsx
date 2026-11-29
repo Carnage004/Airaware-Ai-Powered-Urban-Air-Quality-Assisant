@@ -1,4 +1,3 @@
-import React from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
 
 const DEFAULT_PROFILE = {

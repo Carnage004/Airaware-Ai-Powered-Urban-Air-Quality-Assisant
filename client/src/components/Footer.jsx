@@ -1,4 +1,3 @@
-import React from 'react';
 import { STRINGS } from '../constants/strings.js';
 
 export function Footer() {

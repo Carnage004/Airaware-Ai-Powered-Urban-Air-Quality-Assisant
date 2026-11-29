@@ -1,6 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
-import React from 'react';
 import ProfileForm from '../src/components/ProfileForm.jsx';
 import AQIDashboard from '../src/components/AQIDashboard.jsx';
 import ImpactSummary from '../src/components/ImpactSummary.jsx';
