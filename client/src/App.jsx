@@ -1,4 +1,4 @@
-import { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import SkipLink from './components/SkipLink.jsx';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -26,10 +26,19 @@ export function App() {
   const [planError, setPlanError] = useState(null);
   const [activeProfile, setActiveProfile] = useState(null);
   const [isOnline, setIsOnline] = useState(typeof navigator !== 'undefined' ? navigator.onLine : true);
+  const aqiRequestRef = useRef(null);
+  const planRequestRef = useRef(null);
 
   useEffect(() => {
     const timeout = window.setTimeout(() => setShowWelcomeLoader(false), 1500);
     return () => window.clearTimeout(timeout);
+  }, []);
+
+  useEffect(() => () => {
+    aqiRequestRef.current?.abort();
+    planRequestRef.current?.abort();
+    aqiRequestRef.current = null;
+    planRequestRef.current = null;
   }, []);
 
   useEffect(() => {
@@ -45,18 +54,32 @@ export function App() {
 
   // Load default location (e.g. New Delhi as an urban center demo) or wait for user
   const handleLocationSelect = async (selectedLocation) => {
+    aqiRequestRef.current?.abort();
+    planRequestRef.current?.abort();
+    const requestController = new AbortController();
+    aqiRequestRef.current = requestController;
+    planRequestRef.current = null;
+
     setLocation(selectedLocation);
     setAqiLoading(true);
     setAqiError(null);
     setPlanResult(null); // Reset previous plan
+    setPlanError(null);
+    setPlanLoading(false);
+    setActiveProfile(null);
 
     try {
-      const data = await fetchAQI(selectedLocation.latitude, selectedLocation.longitude);
-      setAqiData(data);
+      const data = await fetchAQI(selectedLocation.latitude, selectedLocation.longitude, requestController.signal);
+      if (aqiRequestRef.current === requestController) setAqiData(data);
     } catch (err) {
-      setAqiError(err.message || 'Unable to retrieve air quality telemetry.');
+      if (err.name !== 'AbortError' && aqiRequestRef.current === requestController) {
+        setAqiError(err.message || 'Unable to retrieve air quality telemetry.');
+      }
     } finally {
-      setAqiLoading(false);
+      if (aqiRequestRef.current === requestController) {
+        aqiRequestRef.current = null;
+        setAqiLoading(false);
+      }
     }
   };
 
@@ -67,6 +90,9 @@ export function App() {
     setPlanError(null);
     setPlanResult(null);
     setActiveProfile(profileData);
+    planRequestRef.current?.abort();
+    const requestController = new AbortController();
+    planRequestRef.current = requestController;
 
     try {
       const fullPayload = {
@@ -78,12 +104,17 @@ export function App() {
         cityName: location.cityName,
       };
 
-      const result = await generatePlan(fullPayload);
-      setPlanResult(result);
+      const result = await generatePlan(fullPayload, requestController.signal);
+      if (planRequestRef.current === requestController) setPlanResult(result);
     } catch (err) {
-      setPlanError(err.message || 'Plan generation failed. Please try again.');
+      if (err.name !== 'AbortError' && planRequestRef.current === requestController) {
+        setPlanError(err.message || 'Plan generation failed. Please try again.');
+      }
     } finally {
-      setPlanLoading(false);
+      if (planRequestRef.current === requestController) {
+        planRequestRef.current = null;
+        setPlanLoading(false);
+      }
     }
   };
 

@@ -34,13 +34,11 @@ export async function searchCities(query) {
   });
 
   const url = `${GEOCODING_BASE_URL}?${params}`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), AQI_TIMEOUT_MS);
 
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), AQI_TIMEOUT_MS);
-
     const response = await fetch(url, { signal: controller.signal });
-    clearTimeout(timeout);
 
     if (!response.ok) {
       throw new AppError(
@@ -73,6 +71,8 @@ export async function searchCities(query) {
 
     logger.error('Geocoding fetch failed', { message: err.message });
     throw new AppError('Failed to fetch geocoding data', 502, 'GEOCODING_FETCH_ERROR');
+  } finally {
+    clearTimeout(timeout);
   }
 }
 

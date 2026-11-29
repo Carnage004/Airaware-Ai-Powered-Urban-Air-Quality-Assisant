@@ -77,13 +77,11 @@ export async function fetchAirQuality(latitude, longitude) {
   });
 
   const url = `${AQI_BASE_URL}?${params}`;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), AQI_TIMEOUT_MS);
 
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), AQI_TIMEOUT_MS);
-
     const response = await fetch(url, { signal: controller.signal });
-    clearTimeout(timeout);
 
     if (!response.ok) {
       throw new AppError(
@@ -150,5 +148,7 @@ export async function fetchAirQuality(latitude, longitude) {
 
     logger.error('AQI fetch failed', { message: err.message });
     throw new AppError('Failed to fetch air quality data', 502, 'AQI_FETCH_ERROR');
+  } finally {
+    clearTimeout(timeout);
   }
 }

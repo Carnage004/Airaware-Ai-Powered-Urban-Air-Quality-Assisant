@@ -43,10 +43,37 @@ if (env.NODE_ENV === 'production') {
 // Global error handler
 app.use(errorHandler);
 
+let server;
 if (env.NODE_ENV !== 'test') {
-  app.listen(env.PORT, () => {
+  server = app.listen(env.PORT, () => {
     logger.info(`AirAware server running in ${env.NODE_ENV} mode on port ${env.PORT}`);
   });
+
+  let shutdownStarted = false;
+  const shutdown = (signal) => {
+    if (shutdownStarted) return;
+    shutdownStarted = true;
+    logger.info('Shutdown signal received', { signal });
+
+    const forceExitTimer = setTimeout(() => {
+      logger.error('Graceful shutdown timed out');
+      process.exit(1);
+    }, 10_000);
+    forceExitTimer.unref();
+
+    server.close((error) => {
+      clearTimeout(forceExitTimer);
+      if (error) {
+        logger.error('Server shutdown failed', { message: error.message });
+        process.exitCode = 1;
+        return;
+      }
+      logger.info('Server shutdown complete');
+    });
+  };
+
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
+  process.once('SIGINT', () => shutdown('SIGINT'));
 }
 
 process.on('unhandledRejection', (reason) => {

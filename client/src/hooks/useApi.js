@@ -14,36 +14,38 @@ export function useApi(apiFunc) {
 
   const execute = useCallback(
     async (...args) => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
-      abortControllerRef.current = new AbortController();
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
 
       setLoading(true);
       setError(null);
 
       try {
-        const result = await apiFunc(...args, abortControllerRef.current.signal);
+        const result = await apiFunc(...args, controller.signal);
+        if (abortControllerRef.current !== controller) return null;
         setData(result);
-        setLoading(false);
         return result;
       } catch (err) {
-        if (err.name === 'AbortError') {
+        if (err.name === 'AbortError' || abortControllerRef.current !== controller) {
           return null;
         }
         const message = err.message || 'An unexpected error occurred';
         setError(message);
-        setLoading(false);
         throw err;
+      } finally {
+        if (abortControllerRef.current === controller) {
+          abortControllerRef.current = null;
+          setLoading(false);
+        }
       }
     },
     [apiFunc]
   );
 
   const reset = useCallback(() => {
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
+    abortControllerRef.current?.abort();
+    abortControllerRef.current = null;
     setData(null);
     setLoading(false);
     setError(null);
@@ -51,9 +53,8 @@ export function useApi(apiFunc) {
 
   useEffect(() => {
     return () => {
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-      }
+      abortControllerRef.current?.abort();
+      abortControllerRef.current = null;
     };
   }, []);
 
